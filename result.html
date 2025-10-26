@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Your Character Result</title>
+  <style>
+    body {
+      background-color: black;
+      color: white;
+      font-family: sans-serif;
+      text-align: center;
+      overflow: hidden;
+    }
+    .media {
+      opacity: 0;
+      transform: scale(0.5);
+      transition: all 0.5s ease-in-out;
+      margin-top: 50px;
+    }
+    .media.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+    video, img {
+      max-width: 80%;
+      height: auto;
+      border: 3px solid white;
+      border-radius: 10px;
+    }
+    audio {
+      display: none;
+    }
+
+    body, html {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.media {
+  opacity: 0;
+  transform: scale(0.5);
+  transition: all 0.5s ease-in-out;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0;
+}
+
+video, img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* ensures full media fits inside screen */
+}
+  </style>
+</head>
+<body>
+
+  <h1 id="characterName">You are...</h1>
+  <div id="mediaContainer" class="media"></div>
+  <audio id="bgAudio" autoplay muted></audio>
+
+  <script>
+    const character = localStorage.getItem("char");
+
+    const mediaContainer = document.getElementById("mediaContainer");
+    const characterName = document.getElementById("characterName");
+    const bgAudio = document.getElementById("bgAudio");
+
+    function showMedia() {
+      let html = "";
+      characterName.textContent = `You are ${character.charAt(0).toUpperCase() + character.slice(1)}!`;
+
+      switch (character) {
+        case "merida":
+          html = `<img src="merida.avif" alt="Merida">`;
+          break;
+        case "batman":
+          html = `<img src="batmanmeme.gif" alt="Batman">`;
+          break;
+        case "jigsaw":
+          html = `<img src="jigsaw.webp" alt="Jigsaw">`;
+          bgAudio.src = "videoplayback.m4a";
+          bgAudio.muted = false;
+          break;
+        case "joker":
+          html = `<video src="Joker_Laughing.mp4" autoplay></video>`;
+          break;
+        case "shrek":
+          html = `<img src="shrek.jpg" alt="Shrek">`;
+          break;
+        case "jesus":
+          html = `<img src="jesus.jpg" alt="Jesus">`;
+          bgAudio.src = "holy.webm";
+          bgAudio.muted = false;
+          break;
+        default:
+          html = `<p>Character not recognized.</p>`;
+      }
+
+      mediaContainer.innerHTML = html;
+      setTimeout(() => {
+        mediaContainer.classList.add("show");
+      }, 100);
+    }
+
+    window.onload = showMedia;
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Halloween Quiz</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      background-color: black;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding-top: 10px;
+      font-family: 'Arial', sans-serif;
+    }
+
+    .center-box {
+      margin-bottom: 128px;
+      text-align: center;
+      color: orange;
+    }
+
+h1 {
+  font-size: 5em;
+  text-transform: uppercase;
+  text-shadow: 0 0 20px orange, 0 0 40px red;
+  margin-bottom: 30px;
+  animation: flicker 1.5s infinite;
+}
+
+@keyframes flicker {
+  0% { opacity: 1; text-shadow: 0 0 20px orange; }
+  50% { opacity: 0.8; text-shadow: 0 0 30px red; }
+  100% { opacity: 1; text-shadow: 0 0 20px orange; }
+}
+
+
+    .start-button {
+      display: inline-block;
+      padding: 20px 60px;
+      font-size: 2em;
+      font-weight: bold;
+      color: black;
+      background: linear-gradient(45deg, orange, darkorange);
+      border: none;
+      border-radius: 16px;
+      text-decoration: none;
+      box-shadow: 0 0 15px orange;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .start-button:hover {
+      background: linear-gradient(45deg, #ff9900, #cc6600);
+      box-shadow: 0 0 25px #ff6600;
+      transform: scale(1.05);
+    }
+
+    input {
+      margin-bottom: 32px;
+      padding: 12px 30px;
+      font-size: 2em;
+      font-weight: bold;
+      color: black;
+      background: linear-gradient(45deg, white, gray);
+      border: none;
+      border-radius: 16px;
+      text-decoration: none;
+      box-shadow: 0 0 15px darkgray;
+      transition: all 0.3s ease;
+    }
+
+    input:hover {
+      background: linear-gradient(45deg, #a9a8a6, #a6a4a0);
+      box-shadow: 0 0 25px darkgray;
+      transform: scale(1.05);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      background-image: url(img/spooky-background-for-halloween-with-twisted-trees-jack-o-lanterns-and-bats-flying-in-the-sky-free-photo.jpg);
+      background-size: cover;
+      background-position: center;
+      position: relative;       
+      overflow: hidden;
+    }
+    .bg-image {
+      position: absolute;
+      width: 300px;
+      height: auto;
+      opacity: 1.0;
+    } 
+    .left-bottom {
+      bottom: 0;
+      left: 0;
+    }
+    .right-bottom {
+      bottom: 0;
+      right: 0;
+    }
+    .center-bottom {
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+  </style>
+</head>
+<body>
+  <div class="center-box">
+    <h1>HALLOWEEN QUIZ</h1>
+    <div>
+    <input id="nameinput" placeholder="Full Name" type="text">
+    </div>
+    <a href="quiz.html">
+      <button class="start-button" onclick="localStorage.setItem('name', getElementById('nameinput').value)">
+        Start Quiz
+      </button>
+    </a>
+  </div>
+  <img src="img/jason.png" class="bg-image left-bottom" alt="Sol altda">
+  <img src="img/chuky.png" class="bg-image right-bottom" alt="Sağ altda">
+  <img src="img/batman.png" class="bg-image center-bottom" alt="Ortada altda">
+</body>
+</html>
