@@ -57,6 +57,7 @@ document.addEventListener("DOMContentLoaded", function () {
       character = "merida";
     }
 
+    console.log("%o", scoreMap);
     localStorage.setItem("char", character);
     document.location.href = "result.html";
   });
